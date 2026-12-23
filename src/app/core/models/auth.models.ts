@@ -1,5 +1,5 @@
 export interface UserInfo {
-  id: string;
+  id: number;
   email: string;
   fullName: string;
   mfaEnabled: boolean;

@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { authInterceptor } from './auth.interceptor';
 
-const user = { id: '1', email: 'a@b.com', fullName: 'Ana', mfaEnabled: false };
+const user = { id: 1, email: 'a@b.com', fullName: 'Ana', mfaEnabled: false };
 const auth = (t: string, r = 'r2') => ({ accessToken: t, refreshToken: r, expiresInSeconds: 900, tokenType: 'Bearer', user });
 
 describe('authInterceptor', () => {
