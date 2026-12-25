@@ -24,12 +24,12 @@ import { MONTH_LABELS, formatCurrency } from '../../shared/utils/format';
         <div class="filters">
           <div class="form-field inline">
             <label for="year">Año</label>
-            <p-select inputId="year" [options]="years()" [ngModel]="year()" (ngModelChange)="selectedYear.set($event)" styleClass="w-full" />
+            <p-select inputId="year" [options]="years()" [ngModel]="year()" (ngModelChange)="selectedYear.set($event)" styleClass="w-full" appendTo="body" />
           </div>
           <div class="form-field inline">
             <label for="rfc">Empresa emisora</label>
             <p-select inputId="rfc" [options]="emisorOptions()" optionLabel="label" optionValue="rfc"
-                      [ngModel]="rfc()" (ngModelChange)="rfc.set($event)" styleClass="w-full" />
+                      [ngModel]="rfc()" (ngModelChange)="rfc.set($event)" styleClass="w-full" appendTo="body" />
           </div>
         </div>
       </div>

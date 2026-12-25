@@ -107,3 +107,7 @@ main { padding: 1.5rem; }
   .filters .form-field { flex: 1 1 10rem; width: auto; }
   .chart-card { padding: .75rem; }
 }
+
+/* Panel del combo (se monta en <body>): no ensancha la página; opciones largas hacen salto de línea */
+.p-select-overlay { max-width: min(32rem, 94vw); }
+.p-select-overlay .p-select-option { white-space: normal; word-break: break-word; }
