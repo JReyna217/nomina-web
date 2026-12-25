@@ -53,10 +53,14 @@ main { padding: 1.5rem; }
 .page { max-width: 1200px; margin: 0 auto; }
 .page.narrow { max-width: 720px; }
 .page-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
-.filters { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.filters .form-field { flex: 1 1 12rem; min-width: 0; max-width: 24rem; }
+.filters .form-field:first-child { flex: 0 1 9rem; }
+.filters p-select, .w-full { display: block; width: 100%; max-width: 100%; min-width: 0; }
+.page, .page-header, .kpi-grid > *, .chart-card { min-width: 0; }
 
 /* ---------- Dashboard ---------- */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
 .kpi-grid.loading, .chart-card.loading { opacity: .55; transition: opacity .2s; }
 .kpi-card { display: flex; gap: 1rem; align-items: center; background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 12px; padding: 1.1rem 1.25rem; }
 .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 1.25rem; }
@@ -86,3 +90,15 @@ main { padding: 1.5rem; }
 .dropzone i { font-size: 2.5rem; }
 .result-summary { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .75rem; }
 .uuid { font-family: ui-monospace, monospace; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  main { padding: 1rem .75rem; }
+  .topbar { padding: .5rem .75rem; gap: .5rem 1rem; }
+  .topbar nav { order: 3; flex: 1 1 100%; overflow-x: auto; }
+  .topbar-actions { margin-left: auto; flex-wrap: wrap; }
+  .user-name { display: none; }
+  .page-header { align-items: stretch; }
+  .filters .form-field, .filters .form-field:first-child { flex: 1 1 100%; max-width: none; }
+  .chart-card { padding: .75rem; }
+}
