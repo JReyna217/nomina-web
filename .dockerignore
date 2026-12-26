@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+.git/
+.gitignore
+.github/
+.vscode/
+.DS_Store
+npm-debug.log
+Dockerfile
+.dockerignore
+.env*
