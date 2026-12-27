@@ -77,12 +77,21 @@ export class DashboardComponent {
   readonly filters = rxResource({ stream: () => this.dashboard.getFilters() });
 
   readonly years = computed(() => {
-    const ys = this.filters.hasValue() ? this.filters.value().years : [];
+    if (!this.filters.hasValue()) return [new Date().getFullYear()];
+    const f = this.filters.value();
+    const selectedRfc = this.rfc();
+    const ys = selectedRfc
+      ? (f.emisores.find((e) => e.rfc === selectedRfc)?.years ?? [])
+      : f.years;
     return ys.length ? ys : [new Date().getFullYear()];
   });
 
-  /** Año seleccionado o, por defecto, el más reciente con datos. */
-  readonly year = computed(() => this.selectedYear() ?? this.years()[0]);
+  /** Año seleccionado si existe en los años activos del filtro actual; si no, el más reciente. */
+  readonly year = computed(() => {
+    const available = this.years();
+    const picked = this.selectedYear();
+    return picked !== null && available.includes(picked) ? picked : available[0];
+  });
 
   readonly emisorOptions = computed(() => [
     { rfc: null as string | null, label: 'Todas las empresas' },
