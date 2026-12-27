@@ -18,6 +18,7 @@ export interface CfdiBatchResult {
 export interface EmisorOption {
   rfc: string;
   nombre: string;
+  years: number[];
 }
 
 export interface DashboardFilters {
